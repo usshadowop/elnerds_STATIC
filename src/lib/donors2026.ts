@@ -93,7 +93,8 @@ export const FOOD_DONORS: FoodDonor[] = [
     logo: sponsorLogos.qsCue,
     logoClass: "size-11 rounded-full",
     provided: ["A huge pulled pork shoulder, with sauce and Hawaiian buns."],
-    videoId: "1sJxwBH8u6V2NCuDLcuNXw8-CilsV4CuN",
+    // Ques_BBQ_Thank_You, the trimmed mp4 (owner, 2026-12-14).
+    videoId: "1PMHUPU0GvTaEjsvIWrR6oAhy3B2LYJ31",
     socials: [{ label: "Facebook", href: "https://www.facebook.com/profile.php?id=61563508501022" }],
   },
 ];
