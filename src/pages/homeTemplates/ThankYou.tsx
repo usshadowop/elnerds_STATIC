@@ -10,6 +10,7 @@ import {
   ThankYouHero,
   ThankYouInKind,
   ThankYouParticipants,
+  ThankYouVenue,
 } from "@/components/site/ThankYou";
 import { Team } from "@/components/site/Team";
 
@@ -18,6 +19,7 @@ export function ThankYou() {
     <main>
       <ThankYouHero />
       <ThankYouFood />
+      <ThankYouVenue />
       <ThankYouInKind />
       <ThankYouAuction />
       <ThankYouParticipants />

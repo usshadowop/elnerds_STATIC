@@ -30,9 +30,9 @@ export const HOME_TEMPLATES: HomeTemplate[] = [
     slug: "thank-you",
     name: "Thank You",
     description:
-      "For after Game Day: a big thank-you with the grand total raised, then the food donors (what each brought, a thank-you video for each, and links to their sites and socials), the venue and in-kind donors, what the silent auction and swap meet raised, every participant by name, where the money goes, and the leadership team.",
+      "For after Game Day: a big thank-you with the grand total raised, then the food donors (what each brought, a thank-you video for each, and links to their sites and socials), the venue, the in-kind donors, what the silent auction and swap meet raised, every participant by name, where the money goes, and the leadership team.",
     savedOn: "2026-12-14",
-    sections: ["top", "food-donors", "in-kind-donors", "auction-raised", "participants", "gillette", "team"],
+    sections: ["top", "food-donors", "venue", "in-kind-donors", "auction-raised", "participants", "gillette", "team"],
   },
   {
     slug: "gameday-week-runup",
