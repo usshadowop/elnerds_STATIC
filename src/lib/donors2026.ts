@@ -67,7 +67,8 @@ export const PLACEMAKER_THANKS: {
     "Thanks to a mixup on our end, the desserts got left behind. gigi’s cafe was awesome enough to take them over to the hard-working doctors at Gillette Children’s instead, as a sweet thank-you for everything they do.",
   videoId: "1Jvzv99yR0Tdc0Clg2hUK44jfDfLTwwMy", // Gigis_Thank_You.mp4 (owner, 2026-12-14)
   socials: [{ label: "Facebook", href: "https://www.facebook.com/gigisuptown/" }],
-  placemakerLinks: undefined,
+  // Their site only: no socials (owner, 2026-12-14).
+  placemakerLinks: [{ label: "Website", href: "https://placemakerhospitality.com/" }],
 };
 
 // The restaurants feeding the room on Game Day, apart from Placemaker's, which
