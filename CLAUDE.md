@@ -58,6 +58,7 @@ a feature card's *Manual steps and open questions*, or nowhere.
 | 2026-11-15 | Owner | Gameday totals (homepage hero, roster, Command Center) adds to the live Extra Life total: Chips $620 and Donation matching $1,050 (Morgan's match dropped 2026-11-19), both now $0 because every gift is entered under "Poker Chip Donations" / "RSVP Donation Match"; Cash bucket $575 ($175 plus a $400 check), typed in; the silent auction's unpaid bids, worked out live since 2026-11-19 ($320 then, see the next line). Confirm Cash bucket isn't also on Extra Life, then decide when the site goes back to the plain Extra Life total. (A further line, "New leadership additions", is live: Pam's page since Nov 13.) |
 | 2026-11-19 | Owner | Check the silent auction list in `src/lib/silentAuction.ts` (read from the bid-sheet photos in the captain's Drive folder "Event Photos 2026"; `/silent-auction` shows it with the gift that paid each item). Open: does the owner's $910 agree with the sheets ($945 of bids beyond the "Stuffies" paid before the close)? Hoplomachus: Victorum and the Too Many Bones pack are on the auction list in `src/lib/prizes.ts` but have no bid sheet photo in Drive and no payment: were they won, and for how much? Until answered, neither is listed. (Settled 2026-11-19 by the owner: the $110 "Stuffies" was Sussie and Derpy as one lot; the stretch bracelet sold for $25, paid by the "Bracelet" gift to the Holts; the agate necklace didn't sell.) The four winners still to pay (Tom Ebert, Nathan Elliott, Kenyon Barnette, Ruth Deckenbach) were emailed 2026-11-19 with donate links to the item's page and asked to name the item in the message; their payments should show up on `/silent-auction` by themselves. |
 | 2026-11-15 | Owner (decision) | Two branches hold only unmerged handoff notes (no code): `claude/fervent-bell-6kqzzg` (2026-11-11: the Placemaker print sheet, Drive connector accounts) and `claude/stoic-babbage-l4k1va` (2026-11-12/13: leadership flyers and lanyard passes). Their print facts were checked in Drive and are in the prizes card; merge whatever else is wanted, then delete both branches. |
+| 2026-12-14 | Owner (input) | The Thank You homepage (`thank-you` template, previewed at https://elnerds.com/templates/thank-you, not yet the homepage) needs the food donors' socials (Placemaker's restaurants, Papa Johns; Q's Cue has Facebook) and the swap meet total. What each provided and their thank-you videos are in (2026-12-14). Fill `src/lib/donors2026.ts`; every gap shows as a "To fill in" chip. Then set `ACTIVE_HOME_TEMPLATE` to `thank-you` once the owner OKs it. |
 
 Rules that keep this honest:
 
@@ -75,35 +76,18 @@ Rules that keep this honest:
 Replace this each session — it describes the *previous* one only. `git
 log` is the changelog; this is orientation. Five bullets is plenty.
 
-*Session of 2026-11-19 (Morgan's RSVP match off; silent auction payments found automatically):*
+*Session of 2026-12-14 (Thank You homepage template):*
 
-- Owner: take Morgan's RSVP match out of the totals. Donation matching
-  $1,125 → $1,050. The other 14 matches were all on Extra Life pages, so the
-  line reads $0; Chips reads $0 too ($652 entered: four $10 slips went in as
-  $18 gifts). That closed the 2026-11-18 payout thread.
-- Owner: detect silent auction payments by amount and take them off. Found
-  the bid sheets myself: 12 photos in the captain's Drive folder "Event Photos
-  2026" (`1_zrOgjnMRc3900sHP_IO05ZO1cMyYorq`), found by a Drive full-text
-  search for "silent auction". They show bidders' phones and emails, so only
-  the item, bid and page went into the repo.
-- Built `src/lib/silentAuction.ts` (the wins and the matcher),
-  `useSilentAuction`, and `/silent-auction` (the tracker). Winners pay on the
-  page of whoever brought the item, Pam's included (she's on another team).
-  Amount alone wasn't safe: five unrelated $30 gifts and a $20 one would have
-  marked two items paid. The rules are in the site-modules card.
-- Result: $1,055 in bids, $735 paid, **$320 owed** (the line read $910). The
-  owner has questions to answer about the list (Open threads).
-- Owner asked what "$1,050 of $1,125" meant: 14 matches of $75 entered, the
-  15th (Morgan's) never was. Then "push it live": squash-merged as PR #232
-  and checked in the live bundle. The owner then confirmed the $110
-  "Stuffies" was Sussie and Derpy as one lot (#233, text only), the
-  stretch bracelet sold for $25 (paid; added to the list) and the agate
-  necklace didn't sell.
-- Drafted emails to the four unpaid winners in the owner's Gmail, with
-  donate links to the pages the owner named (the pages `silentAuction.ts`
-  already expects) and each bid sheet with other bidders blacked out. The
-  owner sent them the same day (all four in Sent, no bounce seen; three went
-  from the jonholt@elnerds.com alias, so a bounce would land there).
+- Owner: a new homepage template focused on thank-yous, made the main page.
+  Built `thank-you` (`src/components/site/ThankYou.tsx`): hero with the
+  Gameday totals, food donors (what each brought and a Drive thank-you video
+  each, owner's links), venue and in-kind donors, auction + swap meet raised, participant
+  names, Gillette, Team. See the home-templates card.
+- Moved the donor lists out of `Donors.tsx` into `src/lib/donors2026.ts` so both
+  pages share them.
+- Owner asked to review it on the site first: merged with the homepage left on
+  Gameday Week Runup, so it's only at `/templates/thank-you` (noindex). Socials
+  and the swap meet total are still placeholders (Open threads).
 
 ## Ship-live workflow
 

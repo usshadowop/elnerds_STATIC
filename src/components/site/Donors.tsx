@@ -1,62 +1,10 @@
 import { ArrowUpRight, Building2, UtensilsCrossed } from "lucide-react";
 import { useExtraLifeDonors } from "@/hooks/useExtraLifeDonors";
 import { PlacemakerCarouselRow } from "@/components/site/PlacemakerCarousel";
-import { sponsorLogos } from "@/lib/sponsorLogos";
+import { FOOD_DONORS, IN_KIND_DONORS as inKindDonors, VENUE } from "@/lib/donors2026";
 
-// The Game Day venue is a donation too, and a big one: it gets its own block
-// above the in-kind list rather than a line in it. The logo is the link.
-const VENUE = {
-  name: "Improving",
-  href: "https://www.improving.com/",
-  logo: sponsorLogos.improving,
-};
-
-// The restaurants feeding the room on Game Day, apart from Placemaker's, which
-// are a carousel of their own (`PlacemakerCarouselRow`, listed first, above
-// these). Same vendors, in the same order, as the sponsor links on /gameday
-// (`SPONSOR_LINKS` in CommandCenter.tsx); keep them in step. Every row's logo
-// box is as wide as the carousel's (w-20, sm:w-24), so all the names line up.
-const FOOD_DONORS: { name: string; note: string; href: string; logo: string; logoClass: string }[] = [
-  {
-    name: "Papa Johns Roseville",
-    note: "Pizza · Roseville",
-    href: "https://locations.papajohns.com/united-states/mn/55113/roseville/1133-larpenteur-ave-w",
-    logo: sponsorLogos.papaJohns,
-    logoClass: "h-7 w-auto",
-  },
-  {
-    name: "Q’s Cue",
-    note: "BBQ catering · Woodbury · Veteran-owned",
-    href: "https://www.facebook.com/profile.php?id=61563508501022",
-    logo: sponsorLogos.qsCue,
-    logoClass: "size-11 rounded-full",
-  },
-];
-
-// A business donor can carry a logo and a link to its site; it then gets the
-// same logo-box row as the food donors above.
-const inKindDonors: { name: string; href?: string; note?: string; logo?: string }[] = [
-  {
-    name: "Mirage Makes",
-    note: "Donation tokens",
-    href: "https://miragemakes.com/",
-    logo: sponsorLogos.mirageMakes,
-  },
-  {
-    name: "Level Up Games",
-    note: "Signed Avengers poster",
-    href: "https://www.levelupshoponline.com/",
-    logo: sponsorLogos.levelUp,
-  },
-  {
-    name: "Source Comics & Games",
-    note: "Gift certificates",
-    href: "https://sourcecomicsandgames.com/",
-    logo: sponsorLogos.sourceComicsAndGames,
-  },
-  { name: "Mike Hochscheidt - Miniatures" },
-  { name: "Mike Smith - Board Games" },
-];
+// The donor lists (venue, food, in-kind) live in src/lib/donors2026.ts, shared
+// with the Thank You homepage.
 
 const money = (n: number) =>
   n.toLocaleString("en-US", {
