@@ -58,7 +58,7 @@ a feature card's *Manual steps and open questions*, or nowhere.
 | 2026-11-15 | Owner | Gameday totals (homepage hero, roster, Command Center) adds to the live Extra Life total: Chips $620 and Donation matching $1,050 (Morgan's match dropped 2026-11-19), both now $0 because every gift is entered under "Poker Chip Donations" / "RSVP Donation Match"; Cash bucket $575 ($175 plus a $400 check), typed in; the silent auction's unpaid bids, worked out live since 2026-11-19 ($320 then, see the next line). Confirm Cash bucket isn't also on Extra Life, then decide when the site goes back to the plain Extra Life total. (A further line, "New leadership additions", is live: Pam's page since Nov 13.) |
 | 2026-11-19 | Owner | Check the silent auction list in `src/lib/silentAuction.ts` (read from the bid-sheet photos in the captain's Drive folder "Event Photos 2026"; `/silent-auction` shows it with the gift that paid each item). Open: does the owner's $910 agree with the sheets ($945 of bids beyond the "Stuffies" paid before the close)? Hoplomachus: Victorum and the Too Many Bones pack are on the auction list in `src/lib/prizes.ts` but have no bid sheet photo in Drive and no payment: were they won, and for how much? Until answered, neither is listed. (Settled 2026-11-19 by the owner: the $110 "Stuffies" was Sussie and Derpy as one lot; the stretch bracelet sold for $25, paid by the "Bracelet" gift to the Holts; the agate necklace didn't sell.) The four winners still to pay (Tom Ebert, Nathan Elliott, Kenyon Barnette, Ruth Deckenbach) were emailed 2026-11-19 with donate links to the item's page and asked to name the item in the message; their payments should show up on `/silent-auction` by themselves. |
 | 2026-11-15 | Owner (decision) | Two branches hold only unmerged handoff notes (no code): `claude/fervent-bell-6kqzzg` (2026-11-11: the Placemaker print sheet, Drive connector accounts) and `claude/stoic-babbage-l4k1va` (2026-11-12/13: leadership flyers and lanyard passes). Their print facts were checked in Drive and are in the prizes card; merge whatever else is wanted, then delete both branches. |
-| 2026-12-14 | Owner (input) | The Thank You homepage (`thank-you` template, previewed at https://elnerds.com/templates/thank-you, not yet the homepage) needs the food donors' socials (Placemaker's restaurants, Papa Johns; Q's Cue has Facebook) and the swap meet total. What each provided and their thank-you videos are in (2026-12-14). Fill `src/lib/donors2026.ts`; every gap shows as a "To fill in" chip. Then set `ACTIVE_HOME_TEMPLATE` to `thank-you` once the owner OKs it. |
+| 2026-12-14 | Owner (input) | The Thank You homepage (`thank-you` template, previewed at https://elnerds.com/templates/thank-you, not yet the homepage) needs socials for four of Placemaker's restaurants (gigi's has Facebook; Papa Johns has none, owner 2026-12-14) (swap meet $125 is in). What each provided and their thank-you videos are in (2026-12-14). Fill `src/lib/donors2026.ts`; every gap shows as a "To fill in" chip. Then set `ACTIVE_HOME_TEMPLATE` to `thank-you` once the owner OKs it. |
 
 Rules that keep this honest:
 
@@ -87,7 +87,7 @@ log` is the changelog; this is orientation. Five bullets is plenty.
   pages share them.
 - Owner asked to review it on the site first: merged with the homepage left on
   Gameday Week Runup, so it's only at `/templates/thank-you` (noindex). Socials
-  and the swap meet total are still placeholders (Open threads).
+  for four Placemaker restaurants are still placeholders (Open threads).
 
 ## Ship-live workflow
 

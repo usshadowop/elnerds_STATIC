@@ -55,7 +55,8 @@ next year") instead of being rebuilt from git history.
   (Placemaker as one card with its five restaurants, what they brought, the
   gigi's dessert note and its video, then Papa Johns and Q's Cue, each with
   theirs). Videos are Drive `/preview` iframes (`DriveVideo`), so each file
-  must stay shared "anyone with the link". Then the venue
+  must stay shared "anyone with the link". Then the venue (Improving, its own
+  section since the owner's ask of 2026-12-14),
   and in-kind donors with a generic blurb for auction and swap-meet items, the
   auction and swap meet raised (auction = every winning bid in
   `silentAuction.ts`, paid or not; swap meet = `SWAP_MEET_RAISED`), participant
@@ -64,7 +65,10 @@ next year") instead of being rebuilt from git history.
 - **`src/lib/donors2026.ts`** holds the venue, food and in-kind donor lists,
   shared by `Donors.tsx` and the Thank You page. Its `provided` / `socials` /
   `SWAP_MEET_RAISED` fields, left undefined, render as dashed "To fill in"
-  chips (`ToFill`), so a gap shows on the page instead of vanishing.
+  chips (`ToFill`), so a gap shows on the page instead of vanishing. An empty
+  `socials: []` means "has none" (Papa Johns). Placemaker's socials are per
+  restaurant (`PLACEMAKER_THANKS.socials`, keyed by name), shown under each
+  logo tile.
 
 ## Decisions and gotchas
 

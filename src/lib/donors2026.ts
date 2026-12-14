@@ -41,7 +41,14 @@ export type FoodDonor = {
 
 /** What Placemaker Hospitality's restaurants (placemakerRestaurants.ts) provided,
  *  as one group: Placemaker asked to be shown as its restaurants. */
-export const PLACEMAKER_THANKS: { provided?: string[]; extra?: string; videoId?: string; socials?: SocialLink[] } = {
+export const PLACEMAKER_THANKS: {
+  provided?: string[];
+  extra?: string;
+  videoId?: string;
+  /** Each restaurant's socials, by its name in placemakerRestaurants.ts. A
+   *  restaurant left out is still "to fill in"; [] means it has none. */
+  socials: Record<string, SocialLink[]>;
+} = {
   // The owner's list, 2026-12-14.
   provided: [
     "Two wrap and sandwich platters (vegetarian, vegan, turkey and chicken Caesar)",
@@ -54,7 +61,9 @@ export const PLACEMAKER_THANKS: { provided?: string[]; extra?: string; videoId?:
   extra:
     "Thanks to a mixup on our end, the desserts got left behind. gigi’s cafe was awesome enough to take them over to the hard-working doctors at Gillette Children’s instead, as a sweet thank-you for everything they do.",
   videoId: "1Jvzv99yR0Tdc0Clg2hUK44jfDfLTwwMy", // Gigis_Thank_You.mp4 (owner, 2026-12-14)
-  socials: undefined,
+  socials: {
+    "gigi’s cafe": [{ label: "Facebook", href: "https://www.facebook.com/gigisuptown/" }],
+  },
 };
 
 // The restaurants feeding the room on Game Day, apart from Placemaker's, which
@@ -68,7 +77,8 @@ export const FOOD_DONORS: FoodDonor[] = [
     logoClass: "h-7 w-auto",
     provided: ["40 pepperoni and cheese pizzas that kept us going all night long."],
     videoId: "1t6lM0DhJ7SYLWEMXAQTfHKJxmhtQM-U7",
-    socials: undefined,
+    // None: the store has no socials of its own (owner, 2026-12-14).
+    socials: [],
   },
   {
     name: "Q’s Cue",
@@ -107,5 +117,5 @@ export const IN_KIND_DONORS: { name: string; href?: string; note?: string; logo?
   { name: "Mike Smith - Board Games" },
 ];
 
-/** What the swap meet raised, in dollars. Undefined until the owner says. */
-export const SWAP_MEET_RAISED: number | undefined = undefined;
+/** What the swap meet raised, in dollars (owner, 2026-12-14). */
+export const SWAP_MEET_RAISED: number | undefined = 125;

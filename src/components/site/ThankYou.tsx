@@ -54,6 +54,7 @@ function ToFill({ children }: { children: ReactNode }) {
 
 function Socials({ links, site, siteLabel = "Website" }: { links?: SocialLink[]; site?: string; siteLabel?: string }) {
   const all = [...(site && !links?.some((l) => l.href === site) ? [{ label: siteLabel, href: site }] : []), ...(links ?? [])];
+  if (all.length === 0 && links !== undefined) return null;
   return (
     <div className="mt-4 flex flex-wrap items-center gap-2">
       {all.map((l) => (
@@ -68,7 +69,7 @@ function Socials({ links, site, siteLabel = "Website" }: { links?: SocialLink[];
           <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
       ))}
-      {!links?.length && <ToFill>socials</ToFill>}
+      {links === undefined && <ToFill>socials</ToFill>}
     </div>
   );
 }
@@ -94,8 +95,8 @@ export function ThankYouHero() {
           Thank <span className="text-teal">you!</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-soft sm:text-xl">
-          Twenty-four hours of games, food and friends, all for the kids at Gillette Children&rsquo;s. None of it
-          happens without the people and businesses below. From all of us at Extra Life Nerds: thank you.
+          To all of our sponsors and participants listed below, we want to give a huge thank you for helping us raise
+          money for Gillette Children&rsquo;s this year.
         </p>
         <div className="mx-auto mt-10 max-w-md">
           <GamedayTotals label="Raised for Gillette Children's" />
@@ -173,10 +174,36 @@ export function ThankYouFood() {
                       <ArrowUpRight className="size-3.5" />
                     </span>
                   </a>
+                  {PLACEMAKER_THANKS.socials[r.name]?.length ? (
+                    <div className="mt-2 flex flex-wrap justify-center gap-2">
+                      {PLACEMAKER_THANKS.socials[r.name].map((l) => (
+                        <a
+                          key={l.href}
+                          href={l.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${r.name} on ${l.label}`}
+                          className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-white px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:border-gold hover:text-gold"
+                        >
+                          {l.label}
+                          <ArrowUpRight className="size-3" />
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
                 </li>
               ))}
             </ul>
-            <Socials links={PLACEMAKER_THANKS.socials} />
+            {PLACEMAKER_RESTAURANTS.some((r) => !(r.name in PLACEMAKER_THANKS.socials)) && (
+              <div className="mt-4">
+                <ToFill>
+                  socials for{" "}
+                  {PLACEMAKER_RESTAURANTS.filter((r) => !(r.name in PLACEMAKER_THANKS.socials))
+                    .map((r) => r.name)
+                    .join(", ")}
+                </ToFill>
+              </div>
+            )}
           </article>
 
           {FOOD_DONORS.map((d) => (
@@ -198,11 +225,35 @@ export function ThankYouFood() {
   );
 }
 
-// ── Venue + in-kind donors ───────────────────────────────────────────────────
+// ── Venue ────────────────────────────────────────────────────────────────────
+
+export function ThankYouVenue() {
+  return (
+    <section id="venue" className="px-4 py-20 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-4xl">
+        <SectionHead eyebrow="Our venue" title="Our home for 24 hours" className="text-purple" />
+        <article className="flex flex-col items-center gap-6 rounded-3xl border border-line bg-cream p-8 text-center shadow-[var(--shadow-soft)] sm:p-10">
+          <span className="grid size-12 place-items-center rounded-full bg-purple text-white">
+            <Building2 className="size-6" />
+          </span>
+          <a href={VENUE.href} target="_blank" rel="noreferrer" aria-label={`${VENUE.name} (opens their site)`} className="group inline-flex items-center gap-3 text-purple hover:text-magenta">
+            <img src={VENUE.logo} alt={VENUE.name} className="h-16 w-auto object-contain sm:h-20" />
+            <ArrowUpRight className="size-7 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+          <p className="max-w-2xl text-base text-ink-soft sm:text-lg">
+            {VENUE.name} opened its doors to us for the whole marathon. Thank you for the space, the power and the patience.
+          </p>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+// ── In-kind donors ───────────────────────────────────────────────────────────
 
 export function ThankYouInKind() {
   return (
-    <section id="in-kind-donors" className="px-4 py-20 sm:px-6 sm:py-24">
+    <section id="in-kind-donors" className="bg-paper px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <SectionHead eyebrow="In-kind donors" title="The prizes, the auction and the swap meet" className="text-orange">
           To everyone who gave something for the prize tables, the silent auction or the swap meet: games, art, jewelry,
@@ -210,27 +261,9 @@ export function ThankYouInKind() {
           home with someone who&rsquo;ll love them. Thank you.
         </SectionHead>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          <article className="rounded-3xl border border-line bg-cream p-8 shadow-[var(--shadow-soft)]">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-purple text-white">
-                <Building2 className="size-5" />
-              </span>
-              <div>
-                <h3 className="font-display text-xl font-extrabold text-ink">Our venue</h3>
-                <p className="text-xs font-bold uppercase tracking-widest text-ink-soft">Our home for 24 hours</p>
-              </div>
-            </div>
-            <a href={VENUE.href} target="_blank" rel="noreferrer" aria-label={`${VENUE.name} (opens their site)`} className="group inline-flex items-center gap-3 text-purple hover:text-magenta">
-              <img src={VENUE.logo} alt={VENUE.name} className="h-12 w-auto object-contain sm:h-14" />
-              <ArrowUpRight className="size-6 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-            <p className="mt-4 text-sm text-ink-soft">
-              {VENUE.name} opened its doors to us for the whole marathon. Thank you for the space, the power and the patience.
-            </p>
-          </article>
+        <div>
 
-          <article className="rounded-3xl border border-line bg-cream p-8 shadow-[var(--shadow-soft)] md:col-span-2">
+          <article className="rounded-3xl border border-line bg-cream p-8 shadow-[var(--shadow-soft)]">
             <div className="mb-5 flex items-center gap-3">
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-orange text-white">
                 <Package className="size-5" />
@@ -240,7 +273,7 @@ export function ThankYouInKind() {
                 <p className="text-xs font-bold uppercase tracking-widest text-ink-soft">Goods &amp; services</p>
               </div>
             </div>
-            <ul className="grid gap-4 sm:grid-cols-2">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {IN_KIND_DONORS.map((d) => (
                 <li key={d.name} className="flex items-center gap-3 border-l-2 border-orange/50 pl-3">
                   {d.logo && (
@@ -290,7 +323,7 @@ function Stat({ icon: Icon, label, children, tone }: { icon: typeof Gavel; label
 export function ThankYouAuction() {
   const combined = SWAP_MEET_RAISED === undefined ? undefined : AUCTION_RAISED + SWAP_MEET_RAISED;
   return (
-    <section id="auction-raised" className="bg-paper px-4 py-20 sm:px-6 sm:py-24">
+    <section id="auction-raised" className="px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-5xl">
         <SectionHead eyebrow="Silent auction & swap meet" title="Your stuff raised real money" className="text-teal">
           Every bid and every swap went straight to Gillette Children&rsquo;s. Here&rsquo;s what the donated items brought in.
@@ -321,7 +354,7 @@ export function ThankYouParticipants() {
   const names = [...participants].sort((a, b) => a.displayName.localeCompare(b.displayName));
 
   return (
-    <section id="participants" className="px-4 py-20 sm:px-6 sm:py-24">
+    <section id="participants" className="bg-paper px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <SectionHead eyebrow="Our participants" title="Everyone who played for the kids" className="text-purple">
           Thank you to every gamer who signed up, rallied their friends and family, and stayed up way too late.
@@ -361,7 +394,7 @@ export function ThankYouParticipants() {
 
 export function ThankYouGillette() {
   return (
-    <section id="gillette" className="bg-paper px-4 py-20 sm:px-6 sm:py-24">
+    <section id="gillette" className="px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
         <img src={sponsorLogos.gilletteChildrens} alt="Gillette Children's" className="h-14 w-auto object-contain" />
         <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Every dollar heals kids</h2>
