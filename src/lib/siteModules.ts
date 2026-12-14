@@ -6,7 +6,16 @@
 // A new module: a component in src/components/modules/, a case in
 // ModulePreview.tsx, an entry here, and its slug in SiteModuleSlug.
 
-export type SiteModuleSlug = "extra-life-page-donation-totals" | "gameday-totals";
+export type SiteModuleSlug =
+  | "extra-life-page-donation-totals"
+  | "gameday-totals"
+  | "thank-you-hero"
+  | "thank-you-food-donors"
+  | "thank-you-venue"
+  | "thank-you-in-kind-donors"
+  | "thank-you-auction-raised"
+  | "thank-you-participants"
+  | "thank-you-gillette";
 
 export type SiteModule = {
   slug: SiteModuleSlug;
@@ -46,6 +55,83 @@ export const SITE_MODULES: SiteModule[] = [
     usage: "<GamedayTotals /> (optional: label, items, refreshMs, children)",
     usedOn: "Under the homepage countdown, at the top of the roster section, and on the Command Center (/gameday) beside the latest donations.",
     width: "card",
+  },
+  {
+    slug: "thank-you-hero",
+    name: "Thank you hero",
+    description:
+      `The big "Thank you!" header with the intro line and the Gameday totals card as "Raised for Gillette Children's".`,
+    savedOn: "2026-12-14",
+    source: "src/components/modules/ThankYou.tsx",
+    usage: "<ThankYouHero />",
+    usedOn: "The Thank You homepage, live since 2026-12-14 (template: /templates/thank-you).",
+    width: "wide",
+  },
+  {
+    slug: "thank-you-food-donors",
+    name: "Food donors",
+    description:
+      `"You fed us for 24 hours": a card per food donor with what they brought, their thank-you video (Drive) and links to their site and socials. gigi's cafe is shown "by Placemaker Hospitality". Data in src/lib/donors2026.ts.`,
+    savedOn: "2026-12-14",
+    source: "src/components/modules/ThankYou.tsx",
+    usage: "<ThankYouFood />",
+    usedOn: "The Thank You homepage, live since 2026-12-14 (template: /templates/thank-you).",
+    width: "wide",
+  },
+  {
+    slug: "thank-you-venue",
+    name: "Venue",
+    description:
+      `"Our home for 24 hours": Improving's logo, link and a thank-you line.`,
+    savedOn: "2026-12-14",
+    source: "src/components/modules/ThankYou.tsx",
+    usage: "<ThankYouVenue />",
+    usedOn: "The Thank You homepage, live since 2026-12-14 (template: /templates/thank-you).",
+    width: "wide",
+  },
+  {
+    slug: "thank-you-in-kind-donors",
+    name: "In-kind donors",
+    description:
+      "A generic thank-you for prize, auction and swap meet items, then the businesses and friends who donated, with logos and links. Data in src/lib/donors2026.ts.",
+    savedOn: "2026-12-14",
+    source: "src/components/modules/ThankYou.tsx",
+    usage: "<ThankYouInKind />",
+    usedOn: "The Thank You homepage, live since 2026-12-14 (template: /templates/thank-you).",
+    width: "wide",
+  },
+  {
+    slug: "thank-you-auction-raised",
+    name: "Silent auction & swap meet raised",
+    description:
+      "Three figures: every winning bid in src/lib/silentAuction.ts, the swap meet (SWAP_MEET_RAISED in donors2026.ts) and the two together.",
+    savedOn: "2026-12-14",
+    source: "src/components/modules/ThankYou.tsx",
+    usage: "<ThankYouAuction />",
+    usedOn: "The Thank You homepage, live since 2026-12-14 (template: /templates/thank-you).",
+    width: "wide",
+  },
+  {
+    slug: "thank-you-participants",
+    name: "Participants",
+    description:
+      "Every participant on our Extra Life team by name and avatar, read live from DonorDrive, with no totals.",
+    savedOn: "2026-12-14",
+    source: "src/components/modules/ThankYou.tsx",
+    usage: "<ThankYouParticipants />",
+    usedOn: "The Thank You homepage, live since 2026-12-14 (template: /templates/thank-you).",
+    width: "wide",
+  },
+  {
+    slug: "thank-you-gillette",
+    name: "Where the money goes",
+    description:
+      "Gillette Children’s logo, one line on where the money goes, and buttons to our team page and Gillette’s site.",
+    savedOn: "2026-12-14",
+    source: "src/components/modules/ThankYou.tsx",
+    usage: "<ThankYouGillette />",
+    usedOn: "The Thank You homepage, live since 2026-12-14 (template: /templates/thank-you).",
+    width: "wide",
   },
 ];
 

@@ -1,4 +1,5 @@
 // The Thank You homepage's own sections (src/pages/homeTemplates/ThankYou.tsx),
+// each saved as a module too (src/lib/siteModules.ts, shown on /modules),
 // for after Game Day 2026: a thank-you hero with the grand total, the food
 // donors (what each brought, their thank-you video and where to find them), the venue, the in-kind
 // donors, what the silent auction and swap meet raised, and every participant

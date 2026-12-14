@@ -1,7 +1,7 @@
 # Modules
 
-- **Status:** Live. Two modules saved. Gameday totals is on the homepage (hero and roster) and the Command Center; Extra Life Page donation totals is only on `/modules`.
-- **Last reviewed:** 2026-12-14 (Root and Chip Theory Kids set by hand to Nathan Elliott's $120 gift; before: 2026-11-19, stretch bracelet added, agate necklace unsold; Sussie and Derpy confirmed as one lot; the silent auction line is worked out from the bid sheets and the payments found on Extra Life; `/silent-auction`; Donation matching $1,050 without Morgan's match)
+- **Status:** Live. Nine modules saved: Gameday totals (Command Center, and inside the Thank You hero), Extra Life Page donation totals (only on `/modules`), and the seven Thank You sections (2026-12-14), which make up the homepage.
+- **Last reviewed:** 2026-12-14 (the Thank You homepage's seven sections saved as modules, `src/components/modules/ThankYou.tsx`; Root and Chip Theory Kids set by hand to Nathan Elliott's $120 gift; before: 2026-11-19, stretch bracelet added, agate necklace unsold; Sussie and Derpy confirmed as one lot; the silent auction line is worked out from the bid sheets and the payments found on Extra Life; `/silent-auction`; Donation matching $1,050 without Morgan's match)
 - **Covers:** `src/lib/siteModules.ts`, `src/pages/Modules.tsx`, `src/components/modules/*`, `src/lib/gamedayTotals.ts`, `src/lib/silentAuction.ts`, `src/hooks/useSilentAuction.ts`, `src/pages/SilentAuction.tsx`
 
 ## Purpose
@@ -11,6 +11,14 @@ page that shows every saved piece at once ("We'll have several modules and I
 want to be able to see them all simultaneously on a page"). Homepage templates
 (the home-templates card) save whole-page layouts. Modules save the parts.
 
+
+The Thank You sections (2026-12-14, owner: "make all the specific parts of
+this page modules"): Thank you hero, Food donors, Venue, In-kind donors,
+Silent auction & swap meet raised, Participants, Where the money goes. All
+seven live in one file, `src/components/modules/ThankYou.tsx` (moved from
+`src/components/site/`), each a full-width section (`width: "wide"`); the Thank
+You homepage template is just those seven plus Team. Their data is in
+`src/lib/donors2026.ts` (see the home-templates card).
 ## Where it lives
 
 - `src/lib/siteModules.ts`: the list. Each module has a slug, name,

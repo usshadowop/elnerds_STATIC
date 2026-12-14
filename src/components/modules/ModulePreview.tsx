@@ -3,6 +3,15 @@
 
 import { ExtraLifeDonationTotals } from "@/components/modules/ExtraLifeDonationTotals";
 import { GamedayTotals } from "@/components/modules/GamedayTotals";
+import {
+  ThankYouAuction,
+  ThankYouFood,
+  ThankYouGillette,
+  ThankYouHero,
+  ThankYouInKind,
+  ThankYouParticipants,
+  ThankYouVenue,
+} from "@/components/modules/ThankYou";
 import type { SiteModuleSlug } from "@/lib/siteModules";
 
 export function ModulePreview({ slug }: { slug: SiteModuleSlug }) {
@@ -12,5 +21,19 @@ export function ModulePreview({ slug }: { slug: SiteModuleSlug }) {
       return <ExtraLifeDonationTotals refreshMs={60_000} />;
     case "gameday-totals":
       return <GamedayTotals refreshMs={60_000} />;
+    case "thank-you-hero":
+      return <ThankYouHero />;
+    case "thank-you-food-donors":
+      return <ThankYouFood />;
+    case "thank-you-venue":
+      return <ThankYouVenue />;
+    case "thank-you-in-kind-donors":
+      return <ThankYouInKind />;
+    case "thank-you-auction-raised":
+      return <ThankYouAuction />;
+    case "thank-you-participants":
+      return <ThankYouParticipants />;
+    case "thank-you-gillette":
+      return <ThankYouGillette />;
   }
 }
