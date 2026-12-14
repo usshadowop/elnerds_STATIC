@@ -39,16 +39,21 @@ export type FoodDonor = {
   socials?: SocialLink[];
 };
 
-/** What Placemaker Hospitality's restaurants (placemakerRestaurants.ts) provided,
- *  as one group: Placemaker asked to be shown as its restaurants. */
+/** Placemaker Hospitality's food donation. Of its restaurants only gigi's cafe
+ *  donated food (owner, 2026-12-14), so the Thank You page thanks gigi's, "by
+ *  Placemaker Hospitality", with socials for both. */
 export const PLACEMAKER_THANKS: {
+  /** The restaurant that donated, by its name in placemakerRestaurants.ts. */
+  restaurant: string;
   provided?: string[];
   extra?: string;
   videoId?: string;
-  /** Each restaurant's socials, by its name in placemakerRestaurants.ts. A
-   *  restaurant left out is still "to fill in"; [] means it has none. */
-  socials: Record<string, SocialLink[]>;
+  /** The restaurant's socials (its site comes from placemakerRestaurants.ts). */
+  socials?: SocialLink[];
+  /** Placemaker Hospitality's own site and socials. */
+  placemakerLinks?: SocialLink[];
 } = {
+  restaurant: "gigi’s cafe",
   // The owner's list, 2026-12-14.
   provided: [
     "Two wrap and sandwich platters (vegetarian, vegan, turkey and chicken Caesar)",
@@ -61,9 +66,8 @@ export const PLACEMAKER_THANKS: {
   extra:
     "Thanks to a mixup on our end, the desserts got left behind. gigi’s cafe was awesome enough to take them over to the hard-working doctors at Gillette Children’s instead, as a sweet thank-you for everything they do.",
   videoId: "1Jvzv99yR0Tdc0Clg2hUK44jfDfLTwwMy", // Gigis_Thank_You.mp4 (owner, 2026-12-14)
-  socials: {
-    "gigi’s cafe": [{ label: "Facebook", href: "https://www.facebook.com/gigisuptown/" }],
-  },
+  socials: [{ label: "Facebook", href: "https://www.facebook.com/gigisuptown/" }],
+  placemakerLinks: undefined,
 };
 
 // The restaurants feeding the room on Game Day, apart from Placemaker's, which

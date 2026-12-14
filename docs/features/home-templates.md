@@ -52,8 +52,9 @@ next year") instead of being rebuilt from git history.
 
 - **Thank You** (2026-12-14), for after Game Day: `ThankYouHero` (headline and
   the Gameday totals module as "Raised for Gillette Children's"), food donors
-  (Placemaker as one card with its five restaurants, what they brought, the
-  gigi's dessert note and its video, then Papa Johns and Q's Cue, each with
+  (gigi's cafe "by Placemaker Hospitality", the only Placemaker restaurant that
+  donated food (owner, 2026-12-14): what it brought, the dessert note, its
+  video, socials for gigi's and for Placemaker, then Papa Johns and Q's Cue, each with
   theirs). Videos are Drive `/preview` iframes (`DriveVideo`), so each file
   must stay shared "anyone with the link". Then the venue (Improving, its own
   section since the owner's ask of 2026-12-14),
@@ -66,9 +67,7 @@ next year") instead of being rebuilt from git history.
   shared by `Donors.tsx` and the Thank You page. Its `provided` / `socials` /
   `SWAP_MEET_RAISED` fields, left undefined, render as dashed "To fill in"
   chips (`ToFill`), so a gap shows on the page instead of vanishing. An empty
-  `socials: []` means "has none" (Papa Johns). Placemaker's socials are per
-  restaurant (`PLACEMAKER_THANKS.socials`, keyed by name), shown under each
-  logo tile.
+  `socials: []` means "has none" (Papa Johns).
 
 ## Decisions and gotchas
 
