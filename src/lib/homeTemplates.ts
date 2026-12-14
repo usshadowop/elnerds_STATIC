@@ -12,7 +12,7 @@
 // (hero, schedule, donors…) keep evolving and are shared between templates.
 // To switch the live homepage, change ACTIVE_HOME_TEMPLATE and push.
 
-export type HomeTemplateSlug = "gameday-week-runup" | "standard-display";
+export type HomeTemplateSlug = "thank-you" | "gameday-week-runup" | "standard-display";
 
 export type HomeTemplate = {
   slug: HomeTemplateSlug;
@@ -26,6 +26,14 @@ export type HomeTemplate = {
 };
 
 export const HOME_TEMPLATES: HomeTemplate[] = [
+  {
+    slug: "thank-you",
+    name: "Thank You",
+    description:
+      "For after Game Day: a big thank-you with the grand total raised and a video from Saturday night, then the food donors (what each brought, with links to their sites and socials), the venue and in-kind donors, what the silent auction and swap meet raised, every participant by name, where the money goes, and the leadership team.",
+    savedOn: "2026-12-14",
+    sections: ["top", "video", "food-donors", "in-kind-donors", "auction-raised", "participants", "gillette", "team"],
+  },
   {
     slug: "gameday-week-runup",
     name: "Gameday Week Runup",
@@ -71,7 +79,7 @@ export const HOME_TEMPLATES: HomeTemplate[] = [
 ];
 
 /** The template elnerds.com's homepage shows. */
-export const ACTIVE_HOME_TEMPLATE: HomeTemplateSlug = "gameday-week-runup";
+export const ACTIVE_HOME_TEMPLATE: HomeTemplateSlug = "thank-you";
 
 export function getHomeTemplate(slug: string): HomeTemplate | undefined {
   return HOME_TEMPLATES.find((t) => t.slug === slug);

@@ -1,8 +1,8 @@
 # Homepage templates
 
-- **Status:** Live. Gameday Week Runup is the live homepage since 2026-11-14; Standard Display is saved.
-- **Last reviewed:** 2026-11-14 (created: Standard Display saved, Gameday Week Runup built and made live)
-- **Covers:** `src/lib/homeTemplates.ts`, `src/pages/Home.tsx`, `src/pages/Templates.tsx`, `src/pages/homeTemplates/*`, `src/components/site/GamedayRunup.tsx`, `src/lib/prizes.ts`
+- **Status:** Thank You is the active template on its branch (2026-12-14, waiting on the owner's donor details before it merges); Gameday Week Runup was live from 2026-11-14; Standard Display is saved.
+- **Last reviewed:** 2026-12-14 (Thank You template added)
+- **Covers:** `src/lib/homeTemplates.ts`, `src/pages/Home.tsx`, `src/pages/Templates.tsx`, `src/pages/homeTemplates/*`, `src/components/site/GamedayRunup.tsx`, `src/components/site/ThankYou.tsx`, `src/lib/donors2026.ts`, `src/lib/prizes.ts`
 
 ## Purpose
 
@@ -49,6 +49,21 @@ next year") instead of being rebuilt from git history.
   same way. Today that hides "Our Impact" and Sponsors → "Past".
 - Templates are layouts, not frozen copies: they share components, so a change
   to `Schedule.tsx` or `Donors.tsx` shows in both.
+
+- **Thank You** (2026-12-14), for after Game Day: `ThankYouHero` (headline and
+  the Gameday totals module as "Raised for Gillette Children's"), a Drive video
+  from Saturday night (`ThankYouVideo`, the file's `/preview` iframe; it plays
+  only while the file is shared "anyone with the link"), food donors (Placemaker
+  as one card with its five restaurants, then Papa Johns and Q's Cue), the venue
+  and in-kind donors with a generic blurb for auction and swap-meet items, the
+  auction and swap meet raised (auction = every winning bid in
+  `silentAuction.ts`, paid or not; swap meet = `SWAP_MEET_RAISED`), participant
+  names live from DonorDrive (no totals, the owner's ask), Gillette, Team. All in
+  `src/components/site/ThankYou.tsx`.
+- **`src/lib/donors2026.ts`** holds the venue, food and in-kind donor lists,
+  shared by `Donors.tsx` and the Thank You page. Its `provided` / `socials` /
+  `SWAP_MEET_RAISED` fields, left undefined, render as dashed "To fill in"
+  chips (`ToFill`), so a gap shows on the page instead of vanishing.
 
 ## Decisions and gotchas
 

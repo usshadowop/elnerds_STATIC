@@ -4,8 +4,10 @@
 import type { HomeTemplateSlug } from "@/lib/homeTemplates";
 import { GamedayWeekRunup } from "@/pages/homeTemplates/GamedayWeekRunup";
 import { StandardDisplay } from "@/pages/homeTemplates/StandardDisplay";
+import { ThankYou } from "@/pages/homeTemplates/ThankYou";
 
 export function HomeTemplatePage({ slug }: { slug: HomeTemplateSlug }) {
   if (slug === "standard-display") return <StandardDisplay />;
+  if (slug === "thank-you") return <ThankYou />;
   return <GamedayWeekRunup />;
 }
