@@ -2,7 +2,7 @@
 
 - **Status:** Live. Thank You is the homepage since 2026-12-14 (owner: "push it live"); Gameday Week Runup (live 2026-11-14 to 2026-12-14) and Standard Display are saved.
 - **Last reviewed:** 2026-12-14 (Thank You template added)
-- **Covers:** `src/lib/homeTemplates.ts`, `src/pages/Home.tsx`, `src/pages/Templates.tsx`, `src/pages/homeTemplates/*`, `src/components/site/GamedayRunup.tsx`, `src/lib/donors2026.ts`, `src/lib/prizes.ts`
+- **Covers:** `src/lib/homeTemplates.ts`, `src/pages/Home.tsx`, `src/pages/Templates.tsx`, `src/pages/homeTemplates/*`, `src/components/site/GamedayRunup.tsx`, `src/lib/donors2026.ts`, `src/lib/prizes.ts`, `src/lib/navMenus.ts`, `src/components/site/SiteNav.tsx`
 
 ## Purpose
 
@@ -46,11 +46,17 @@ next year") instead of being rebuilt from git history.
 - **Dead links are hidden, not broken.** `SiteNav.tsx` drops any `/#anchor`
   link whose anchor isn't in the live template's `sections` (and a dropdown
   left empty), and `sitePages.ts` filters its "Home page sections" list the
-  same way. A template that shares few anchors with the default menu gets its
-  own menu instead (`TEMPLATE_NAV` in `SiteNav.tsx`): Thank You's is Our Impact
-  (#gillette), Sponsors (Food Donors, Venue, In-Kind Donors), Auction, Team
-  (Participants, Leadership). Without it, filtering left only Events → Game
-  Day Sign-ups and Team → Leadership (owner noticed, 2026-12-14).
+  same way.
+- **Each template has its own saved menu** (2026-12-14). `src/lib/navMenus.ts`
+  holds the saved top-nav menus and each template names one in `nav`, so
+  switching templates switches the menu and a rollback brings the old menu
+  back. **Original** is the menu as it stood through Game Day 2026 (Our
+  Impact, Events, Our Story, Sponsors, Team), used by Standard Display and
+  Gameday Week Runup. **Thank You** is Our Impact (#gillette), Donors (Food,
+  Venue, In Kind), Auction, Team (Participants, Leadership), the owner's
+  layout. Before it existed the Thank You homepage filtered the original menu
+  down to Events → Game Day Sign-ups and Team → Leadership (owner: "what
+  happened to the menus at the top?"). `/templates` shows each template's menu.
 - Templates are layouts, not frozen copies: they share components, so a change
   to `Schedule.tsx` or `Donors.tsx` shows in both.
 

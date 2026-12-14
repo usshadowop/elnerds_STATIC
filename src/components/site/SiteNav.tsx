@@ -2,70 +2,17 @@ import { useEffect, useState } from "react";
 import { Menu, X, Instagram, Facebook, ChevronDown, Mail } from "lucide-react";
 import { DiscordIcon } from "./DiscordIcon";
 import logoUrl from "@/assets/eln-logo.svg";
-import { ACTIVE_HOME_TEMPLATE, homeLinkIsLive, type HomeTemplateSlug } from "@/lib/homeTemplates";
+import { ACTIVE_HOME_TEMPLATE, getHomeTemplate, homeLinkIsLive } from "@/lib/homeTemplates";
+import { NAV_MENUS, type NavItem } from "@/lib/navMenus";
 
 const HOME = import.meta.env.BASE_URL;
 
-type NavLink = { href: string; label: string };
-type NavItem = NavLink | { label: string; children: NavLink[] };
-
-const NAV_LINKS: NavItem[] = [
-  { href: `${HOME}#mission`, label: "Our Impact" },
-  {
-    label: "Events",
-    children: [
-      { href: `${HOME}#schedule`, label: "All Events" },
-      { href: `${HOME}gameday_events`, label: "Game Day Sign-ups" },
-    ],
-  },
-  { href: `${HOME}#story`, label: "Our Story" },
-  {
-    label: "Sponsors",
-    children: [
-      { href: `${HOME}#donors`, label: "Current" },
-      { href: `${HOME}#sponsors`, label: "Past" },
-    ],
-  },
-  {
-    label: "Team",
-    children: [
-      { href: `${HOME}#active-roster`, label: "Active Roster" },
-      { href: `${HOME}#team`, label: "Leadership" },
-    ],
-  },
-];
-
-// A template whose sections don't match the default menu gets its own. The
-// Thank You homepage (2026-12-14) has none of Our Impact, Our Story, the
-// schedule, the 2026 donors or the roster, so filtering the default menu left
-// only Events > Game Day Sign-ups and Team > Leadership (the owner: "what
-// happened to the menus at the top?"). Its menu points at its own sections.
-const TEMPLATE_NAV: Partial<Record<HomeTemplateSlug, NavItem[]>> = {
-  "thank-you": [
-    { href: `${HOME}#gillette`, label: "Our Impact" },
-    {
-      label: "Sponsors",
-      children: [
-        { href: `${HOME}#food-donors`, label: "Food Donors" },
-        { href: `${HOME}#venue`, label: "Venue" },
-        { href: `${HOME}#in-kind-donors`, label: "In-Kind Donors" },
-      ],
-    },
-    { href: `${HOME}#auction-raised`, label: "Auction" },
-    {
-      label: "Team",
-      children: [
-        { href: `${HOME}#participants`, label: "Participants" },
-        { href: `${HOME}#team`, label: "Leadership" },
-      ],
-    },
-  ],
-};
-
-// Otherwise, links into homepage sections the live template doesn't have (an anchor
-// missing from its `sections` in src/lib/homeTemplates.ts) are left out, so the
-// nav never points at nothing; switching templates brings them back.
-const VISIBLE_NAV: NavItem[] = (TEMPLATE_NAV[ACTIVE_HOME_TEMPLATE] ?? NAV_LINKS).flatMap((item): NavItem[] => {
+// The live template's saved menu (src/lib/navMenus.ts), less any link into a
+// homepage section that template doesn't have, so the nav never points at
+// nothing. Switching templates switches the menu.
+const VISIBLE_NAV: NavItem[] = NAV_MENUS[
+  getHomeTemplate(ACTIVE_HOME_TEMPLATE)?.nav ?? "original"
+].items.flatMap((item): NavItem[] => {
   if ("children" in item) {
     const children = item.children.filter((c) => homeLinkIsLive(c.href));
     return children.length ? [{ ...item, children }] : [];
