@@ -1,7 +1,7 @@
 # Modules
 
 - **Status:** Live. Two modules saved. Gameday totals is on the homepage (hero and roster) and the Command Center; Extra Life Page donation totals is only on `/modules`.
-- **Last reviewed:** 2026-11-19 (stretch bracelet added, agate necklace unsold; Sussie and Derpy confirmed as one lot; the silent auction line is worked out from the bid sheets and the payments found on Extra Life; `/silent-auction`; Donation matching $1,050 without Morgan's match)
+- **Last reviewed:** 2026-12-14 (Root and Chip Theory Kids set by hand to Nathan Elliott's $120 gift; before: 2026-11-19, stretch bracelet added, agate necklace unsold; Sussie and Derpy confirmed as one lot; the silent auction line is worked out from the bid sheets and the payments found on Extra Life; `/silent-auction`; Donation matching $1,050 without Morgan's match)
 - **Covers:** `src/lib/siteModules.ts`, `src/pages/Modules.tsx`, `src/components/modules/*`, `src/lib/gamedayTotals.ts`, `src/lib/silentAuction.ts`, `src/hooks/useSilentAuction.ts`, `src/pages/SilentAuction.tsx`
 
 ## Purpose
@@ -178,6 +178,10 @@ same-amount gifts that might have.
   "Stuffies" $110, the keyboard and playmat $35), **$320 owed** (Timberwolves
   tickets $125, Root $90, Grogu $35, Chip Theory Kids $30, Hexeh $20, the pink
   necklace $20). The line had read $910, so the grand total dropped $590.
+- **A page-only match can be wrong.** On 2026-12-14 the matcher took an
+  unrelated $90 gift to Pam's page (Dec 14, no message) for Root. The owner
+  said Nathan Elliott's $120 "Silent auction items" to Pam's page paid Root and
+  Chip Theory Kids, so both carry `paidBy` that gift. Left owed then: Hexeh $20.
   Later that day the owner confirmed the stretch bracelet (item B) sold for
   $25, paid by the "Bracelet" gift to the Holts (7:39 AM Nov 15), and the
   agate necklace (item A) didn't sell: 13 items, $1,080 in bids, $760 paid,
