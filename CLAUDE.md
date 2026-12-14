@@ -53,12 +53,11 @@ a feature card's *Manual steps and open questions*, or nowhere.
 | 2026-11-10 | Owner | Type the leadership D&D stream into the `Gameday Streams` tab (name containing "Leadership" or "D&D", plus Embed URL) so `/leadership_DandD` shows the player; until then it says "Goes live at 9:30 PM on Game Day. Game starts at 10 PM." |
 | 2026-11-14 | Owner | `/parking` doesn't say whether parking is free, or whether the Lakeside Center doors (card reader beside them) are unlocked on Saturday morning. Add both once known. |
 | 2026-11-14 | Owner | Send a photo of all three donation chips. The graphics (`DonationChips.tsx`, `public/email/assets/chip-*.png`) were drawn from the white "10" only; the blue and red colours are guesses. |
-| 2026-11-14 | Owner (decision) | When should the homepage go back from Gameday Week Runup to Standard Display (`ACTIVE_HOME_TEMPLATE` in `src/lib/homeTemplates.ts`)? The owner said a second round of changes to Gameday Week Runup is coming (not yet sent as of 2026-11-15). |
+| 2026-11-14 | Owner (decision) | When should the homepage go back to Standard Display (`ACTIVE_HOME_TEMPLATE` in `src/lib/homeTemplates.ts`)? Since 2026-12-14 it is the Thank You template (Gameday Week Runup is saved). |
 | 2026-11-14 | Owner | Send the last-minute Game Day email (`email/elnerds-gameday-parking-prizes.html`), then archive it per `email/archive/README.md`. |
 | 2026-11-15 | Owner | Gameday totals (homepage hero, roster, Command Center) adds to the live Extra Life total: Chips $620 and Donation matching $1,050 (Morgan's match dropped 2026-11-19), both now $0 because every gift is entered under "Poker Chip Donations" / "RSVP Donation Match"; Cash bucket $575 ($175 plus a $400 check), typed in; the silent auction's unpaid bids, worked out live since 2026-11-19 ($320 then, see the next line). Confirm Cash bucket isn't also on Extra Life, then decide when the site goes back to the plain Extra Life total. (A further line, "New leadership additions", is live: Pam's page since Nov 13.) |
 | 2026-11-19 | Owner | Check the silent auction list in `src/lib/silentAuction.ts` (read from the bid-sheet photos in the captain's Drive folder "Event Photos 2026"; `/silent-auction` shows it with the gift that paid each item). Open: does the owner's $910 agree with the sheets ($945 of bids beyond the "Stuffies" paid before the close)? Hoplomachus: Victorum and the Too Many Bones pack are on the auction list in `src/lib/prizes.ts` but have no bid sheet photo in Drive and no payment: were they won, and for how much? Until answered, neither is listed. (Settled 2026-11-19 by the owner: the $110 "Stuffies" was Sussie and Derpy as one lot; the stretch bracelet sold for $25, paid by the "Bracelet" gift to the Holts; the agate necklace didn't sell.) The four winners still to pay (Tom Ebert, Nathan Elliott, Kenyon Barnette, Ruth Deckenbach) were emailed 2026-11-19 with donate links to the item's page and asked to name the item in the message; their payments should show up on `/silent-auction` by themselves. 2026-12-14: all but Hexeh ($20, Pam's page) paid; Nathan's $120 covered Root and Chip Theory Kids (owner). |
 | 2026-11-15 | Owner (decision) | Two branches hold only unmerged handoff notes (no code): `claude/fervent-bell-6kqzzg` (2026-11-11: the Placemaker print sheet, Drive connector accounts) and `claude/stoic-babbage-l4k1va` (2026-11-12/13: leadership flyers and lanyard passes). Their print facts were checked in Drive and are in the prizes card; merge whatever else is wanted, then delete both branches. |
-| 2026-12-14 | Owner (decision) | The Thank You homepage (`thank-you` template) is complete at https://elnerds.com/templates/thank-you, with no "To fill in" gaps left. Set `ACTIVE_HOME_TEMPLATE` to `thank-you` once the owner OKs it. |
 
 Rules that keep this honest:
 
@@ -85,9 +84,12 @@ log` is the changelog; this is orientation. Five bullets is plenty.
   names, Gillette, Team. See the home-templates card.
 - Moved the donor lists out of `Donors.tsx` into `src/lib/donors2026.ts` so both
   pages share them.
-- Owner asked to review it on the site first: merged with the homepage left on
-  Gameday Week Runup, so it's only at `/templates/thank-you` (noindex). Every gap
-  is filled; waiting on the owner's OK to make it the homepage.
+- Reviewed at `/templates/thank-you` through a dozen owner edits (intro, venue
+  section, gigi's as the Placemaker donor, trimmed videos, swap meet $125),
+  then made the homepage on the owner's "push it live". Its seven sections are
+  saved as modules (`src/components/modules/ThankYou.tsx`, on `/modules`).
+- Silent auction: Nathan's $120 set by hand to Root + Chip Theory Kids; only
+  Hexeh ($20) is still owed.
 
 ## Ship-live workflow
 
@@ -213,8 +215,9 @@ already there.
   `/incentives` or `#incentives` from the nav.
 - **The homepage is a template** (2026-11-14). `src/lib/homeTemplates.ts`
   lists them and `ACTIVE_HOME_TEMPLATE` picks the live one; `Home.tsx` only
-  renders it. **Standard Display** is the year-round homepage as it stood on
-  2026-11-14; **Gameday Week Runup** (live since then) drops the "Play Games.
+  renders it. **Thank You** (live since 2026-12-14) thanks the food, venue and
+  in-kind donors and the participants, built from modules. **Standard Display** is the year-round homepage as it stood on
+  2026-11-14; **Gameday Week Runup** (live 2026-11-14 to 12-14) drops the "Play Games.
   Heal Kids." headline, team photo, incentives, Our Impact, the long Why We Play
   and the 2025 sponsors, and leads with the Game Day email's details and links
   to `/prizes` and `/parking`. `/templates` lists and previews them
@@ -224,7 +227,8 @@ already there.
   templates' whole pages. `src/lib/siteModules.ts` lists them, each is a
   component in `src/components/modules/`, and `/modules` (also `/module`,
   `src/pages/Modules.tsx`) shows every one live on one page, the way the owner
-  asked for. Two so far: **Extra Life Page donation totals**
+  asked for. The seven Thank You homepage sections are modules
+  (2026-12-14, `src/components/modules/ThankYou.tsx`). The first two: **Extra Life Page donation totals**
   (`ExtraLifeDonationTotals`), the Team Total / Goal / Participants card with
   its progress bar, live from DonorDrive; and **Gameday totals**
   (`GamedayTotals`), one grand total of that live figure plus the money that

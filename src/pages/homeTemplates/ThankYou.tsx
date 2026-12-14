@@ -11,7 +11,7 @@ import {
   ThankYouInKind,
   ThankYouParticipants,
   ThankYouVenue,
-} from "@/components/site/ThankYou";
+} from "@/components/modules/ThankYou";
 import { Team } from "@/components/site/Team";
 
 export function ThankYou() {
