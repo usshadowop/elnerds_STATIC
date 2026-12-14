@@ -99,6 +99,10 @@ export const AUCTION_WINS: AuctionWin[] = [
     page: PAM_PAGE,
     keywords: ["root", "homeland"],
     source: "Bid sheet photo 20261115_082231.jpg",
+    // Nathan Elliott's $120 "Silent auction items" to Pam's page paid this and
+    // the Chip Theory Kids set ($90 + $30), owner 2026-12-14. Without this the
+    // matcher took an unrelated $90 gift to Pam's page (Dec 14) for it.
+    paidBy: "48FFAF9D2497EC9E",
   },
   {
     item: "Kutná Hora (Czech Games Edition)",
@@ -127,6 +131,8 @@ export const AUCTION_WINS: AuctionWin[] = [
     page: PAM_PAGE,
     keywords: ["chip theory", "versus play"],
     source: "Bid sheet photo 20261115_082233.jpg",
+    // Paid with Root by the same $120 gift (owner, 2026-12-14).
+    paidBy: "48FFAF9D2497EC9E",
   },
   {
     item: "Stretch bracelet: lava, obsidian and kambaba jasper (Beads by Bri, item B)",
