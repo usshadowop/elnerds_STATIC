@@ -55,12 +55,12 @@ export const NAV_MENUS: Record<NavMenuSlug, NavMenu> = {
   },
   // The Thank You homepage's menu (2026-12-14), in the owner's words: a Donors
   // dropdown (Food / Venue / In Kind) and a Team dropdown (Participants /
-  // Leadership), each pointing at that page's own sections.
+  // Leadership), each pointing at that page's own sections. No "Our Impact":
+  // the total raised is at the top of that page (owner, 2026-12-14).
   "thank-you": {
     name: "Thank You",
     savedOn: "2026-12-14",
     items: [
-      { href: `${HOME}#gillette`, label: "Our Impact" },
       {
         label: "Donors",
         children: [

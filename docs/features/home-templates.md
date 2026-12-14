@@ -52,9 +52,9 @@ next year") instead of being rebuilt from git history.
   switching templates switches the menu and a rollback brings the old menu
   back. **Original** is the menu as it stood through Game Day 2026 (Our
   Impact, Events, Our Story, Sponsors, Team), used by Standard Display and
-  Gameday Week Runup. **Thank You** is Our Impact (#gillette), Donors (Food,
-  Venue, In Kind), Auction, Team (Participants, Leadership), the owner's
-  layout. Before it existed the Thank You homepage filtered the original menu
+  Gameday Week Runup. **Thank You** is Donors (Food, Venue, In Kind), Auction,
+  Team (Participants, Leadership), the owner's layout; no Our Impact, since
+  the total raised is at the top of the page. Before it existed the Thank You homepage filtered the original menu
   down to Events → Game Day Sign-ups and Team → Leadership (owner: "what
   happened to the menus at the top?"). `/templates` shows each template's menu.
 - Templates are layouts, not frozen copies: they share components, so a change
