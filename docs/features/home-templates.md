@@ -46,7 +46,11 @@ next year") instead of being rebuilt from git history.
 - **Dead links are hidden, not broken.** `SiteNav.tsx` drops any `/#anchor`
   link whose anchor isn't in the live template's `sections` (and a dropdown
   left empty), and `sitePages.ts` filters its "Home page sections" list the
-  same way. Today that hides "Our Impact" and Sponsors → "Past".
+  same way. A template that shares few anchors with the default menu gets its
+  own menu instead (`TEMPLATE_NAV` in `SiteNav.tsx`): Thank You's is Our Impact
+  (#gillette), Sponsors (Food Donors, Venue, In-Kind Donors), Auction, Team
+  (Participants, Leadership). Without it, filtering left only Events → Game
+  Day Sign-ups and Team → Leadership (owner noticed, 2026-12-14).
 - Templates are layouts, not frozen copies: they share components, so a change
   to `Schedule.tsx` or `Donors.tsx` shows in both.
 

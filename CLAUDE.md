@@ -88,6 +88,8 @@ log` is the changelog; this is orientation. Five bullets is plenty.
   section, gigi's as the Placemaker donor, trimmed videos, swap meet $125),
   then made the homepage on the owner's "push it live". Its seven sections are
   saved as modules (`src/components/modules/ThankYou.tsx`, on `/modules`).
+- The nav lost most of its menus on the Thank You homepage (they filter to the
+  live template's sections); it now has its own menu (`TEMPLATE_NAV`).
 - Silent auction: Nathan's $120 set by hand to Root + Chip Theory Kids; only
   Hexeh ($20) is still owed.
 
