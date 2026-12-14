@@ -89,7 +89,9 @@ log` is the changelog; this is orientation. Five bullets is plenty.
   then made the homepage on the owner's "push it live". Its seven sections are
   saved as modules (`src/components/modules/ThankYou.tsx`, on `/modules`).
 - The nav lost most of its menus on the Thank You homepage (they filter to the
-  live template's sections); it now has its own menu (`TEMPLATE_NAV`).
+  live template's sections). Menus are now saved per template in
+  `src/lib/navMenus.ts` (`original` and `thank-you`); each template's `nav`
+  picks one, so a rollback restores its menu too.
 - Silent auction: Nathan's $120 set by hand to Root + Chip Theory Kids; only
   Hexeh ($20) is still owed.
 

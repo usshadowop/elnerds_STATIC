@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Eye, LayoutTemplate } from "lucide-react";
 
 import { useNoIndex } from "@/hooks/use-noindex";
 import { ACTIVE_HOME_TEMPLATE, HOME_TEMPLATES, getHomeTemplate } from "@/lib/homeTemplates";
+import { NAV_MENUS } from "@/lib/navMenus";
 import { HomeTemplatePage } from "@/pages/homeTemplates/HomeTemplatePage";
 
 const BASE = import.meta.env.BASE_URL;
@@ -70,7 +71,7 @@ export function Templates({ slug }: { slug?: string }) {
                   )}
                 </div>
                 <p className="mt-3 text-sm text-ink-soft sm:text-base">{t.description}</p>
-                <p className="mt-2 text-xs font-bold uppercase tracking-widest text-ink-soft/70">Saved {t.savedOn}</p>
+                <p className="mt-2 text-xs font-bold uppercase tracking-widest text-ink-soft/70">Saved {t.savedOn} · Menu: {NAV_MENUS[t.nav].name}</p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <a
                     href={`${BASE}templates/${t.slug}`}
