@@ -1,0 +1,111 @@
+<!doctype html>
+<!--
+  Twitch / OBS stream frame thanking Placemaker Hospitality and its five
+  restaurants for the food at Game Day 2026. 1920x1080. The game window
+  (top left, 1408x792, 16:9) is transparent, so the PNG this renders to sits
+  on top of the game or camera source in OBS.
+
+  Render:  node branding/stream/render.cjs branding/stream/placemaker-frame.html branding/stream/placemaker-frame.png
+  See branding/stream/README.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Placemaker Hospitality stream frame</title>
+<style>
+@font-face { font-family: Nunito; font-weight: 800; src: url(../print/assets/nunito-800.woff2) format("woff2"); }
+@font-face { font-family: Nunito; font-weight: 900; src: url(../print/assets/nunito-900.woff2) format("woff2"); }
+
+:root {
+  --cream: #fdfaf6; --paper: #ffffff; --ink: #1a2b4a; --ink-soft: #4a5a73;
+  --line: #e6eaed; --teal: #1d6e7a; --teal-soft: #e6f2f3; --magenta: #c8327c;
+  --orange: #e87722; --ph-green: #2a9d6b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; background: transparent; overflow: hidden; }
+body { position: relative; font-family: Nunito, system-ui, sans-serif; color: var(--ink); }
+
+/* The frame is drawn as four cream panels around the window, so the window
+   itself is never painted and stays truly transparent. */
+.panel { position: absolute; background: var(--cream); }
+.p-top    { left: 0; top: 0; width: 1920px; height: 32px; }
+.p-left   { left: 0; top: 32px; width: 32px; height: 792px; }
+.p-right  { left: 1440px; top: 32px; width: 480px; height: 792px; }
+.p-bottom { left: 0; top: 824px; width: 1920px; height: 256px; }
+
+/* Teal ring around the window, drawn outside it. */
+.window { position: absolute; left: 32px; top: 32px; width: 1408px; height: 792px;
+  outline: 6px solid var(--teal); border-radius: 4px; }
+.window::after { content: ""; position: absolute; inset: -14px; border-radius: 14px;
+  border: 2px solid rgba(29,110,122,.25); }
+
+/* Right column: Placemaker, then its restaurants */
+.side { position: absolute; left: 1472px; top: 32px; width: 416px; height: 1016px;
+  display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { font-weight: 800; font-size: 19px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+.eyebrow.center { text-align: center; }
+.card { min-height: 0; min-width: 0; background: var(--paper); border: 2px solid var(--line); border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(26,43,74,.08); }
+.card img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ph { height: 220px; flex: none; padding: 18px 40px; border: 3px solid var(--ph-green); }
+.rests { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.rests .card { padding: 14px 18px; }
+.rests .wide { grid-column: span 2; padding: 22px 60px; }
+
+/* Bottom band under the window */
+.band { position: absolute; left: 32px; top: 856px; width: 1408px; height: 192px;
+  background: var(--paper); border: 2px solid var(--line); border-radius: 22px;
+  display: flex; align-items: center; gap: 30px; padding: 0 36px 0 26px;
+  box-shadow: 0 6px 18px rgba(26,43,74,.08); }
+.band .logo { width: 230px; height: 106px; flex: none; overflow: hidden; }
+/* The logo PNG has wide transparent margins; this crops to the artwork
+   (bounding box 154,191 to 1803,951 of 1956x1088). */
+.band .logo img { width: 273px; margin: -27px 0 0 -21px; display: block; }
+.band .rule { width: 3px; align-self: stretch; margin: 28px 0; background: var(--line); border-radius: 2px; }
+.band .text { flex: 1; min-width: 0; }
+.band h1 { font-weight: 900; font-size: 50px; line-height: 1.02; letter-spacing: -.01em; }
+.band h1 em { font-style: normal; color: var(--magenta); }
+.band .sub { font-weight: 800; font-size: 22px; color: var(--ink-soft); margin-top: 6px; }
+.menu { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 14px; }
+.chip { font-weight: 800; font-size: 17px; white-space: nowrap; padding: 6px 13px; border-radius: 999px;
+  background: var(--teal-soft); color: var(--teal); }
+.chip b { font-weight: 900; color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="panel p-top"></div>
+  <div class="panel p-left"></div>
+  <div class="panel p-right"></div>
+  <div class="panel p-bottom"></div>
+  <div class="window"></div>
+
+  <aside class="side">
+    <div class="eyebrow center">Game Day food by</div>
+    <div class="card ph"><img src="../../2026_sponsors/placemaker-hospitality/placemaker-hospitality.png" alt="Placemaker Hospitality"></div>
+    <div class="eyebrow center">and its restaurants</div>
+    <div class="rests">
+      <div class="card wide"><img src="../../2026_sponsors/placemaker-hospitality/barbette.png" alt="Barbette"></div>
+      <div class="card"><img src="../../2026_sponsors/placemaker-hospitality/book-club.png" alt="Book Club"></div>
+      <div class="card"><img src="../../2026_sponsors/placemaker-hospitality/bread-and-pickle.png" alt="Bread &amp; Pickle"></div>
+      <div class="card wide"><img src="../../2026_sponsors/placemaker-hospitality/pats-tap.png" alt="Pat’s Tap"></div>
+      <div class="card wide"><img src="../../2026_sponsors/placemaker-hospitality/gigis-cafe.png" alt="gigi’s cafe"></div>
+    </div>
+  </aside>
+
+  <section class="band">
+    <div class="logo"><img src="../../src/assets/logos/EL_Nerds_Logo_dark.png" alt="Extra Life Nerds"></div>
+    <div class="rule"></div>
+    <div class="text">
+      <h1>Thank you, <em>Placemaker Hospitality!</em></h1>
+      <div class="sub">for feeding the Extra Life Nerds at Game Day 2026 · Play Games. Heal Kids.</div>
+      <div class="menu">
+        <span class="chip"><b>2</b> wrap &amp; sandwich platters</span>
+        <span class="chip">deli legume &amp; simple salads</span>
+        <span class="chip"><b>3</b> pies: apple streusel, pumpkin, key lime</span>
+        <span class="chip"><b>5 dozen</b> cookies</span>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

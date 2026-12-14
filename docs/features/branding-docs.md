@@ -1,7 +1,7 @@
 # Branding design docs
 
 - **Status:** Live — `email/` section complete; no other surfaces documented yet
-- **Last reviewed:** 2026-10-09 (template preview at /email/template/, campaign under review at /email/current/)
+- **Last reviewed:** 2026-12-14 (added `branding/stream/`)
 - **Covers:** `branding/*`
 
 ## Purpose
@@ -38,6 +38,15 @@ project.
 `branding/print/` (2026-11-14) holds the printable Game Day signs and the
 scripts that make them. It's described in the [prizes](prizes.md) card, not
 here; it's listed here only because `branding/*` covers it.
+
+`branding/stream/` (2026-12-14) holds Twitch / OBS stream frames: an HTML
+page per frame, rendered by `render.cjs` to a 1920×1080 PNG whose 16:9 game
+window (1408×792 at 32, 32) is transparent. The first is
+`placemaker-frame.png`, thanking Placemaker Hospitality and its five
+restaurants for the Game Day food. Unlike the site, which shows only the
+restaurants (`placemakerRestaurants.ts`), this frame also shows Placemaker's
+own logo, because the owner asked for the parent brand to be highlighted.
+Its README has the OBS steps.
 
 Campaigns themselves live in `email/` at the repo root (sent ones in
 `email/archive/`, each published under `public/email/archive/`). This directory holds the template and the rules,
