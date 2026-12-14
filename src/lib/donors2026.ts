@@ -53,7 +53,7 @@ export const PLACEMAKER_THANKS: { provided?: string[]; extra?: string; videoId?:
   // took them to Gillette instead.
   extra:
     "Thanks to a mixup on our end, the desserts got left behind. gigi’s cafe was awesome enough to take them over to the hard-working doctors at Gillette Children’s instead, as a sweet thank-you for everything they do.",
-  videoId: "1m3AHuDZta1WEeiDGv4X2cfP2Jgzk2gU_",
+  videoId: "1Jvzv99yR0Tdc0Clg2hUK44jfDfLTwwMy", // Gigis_Thank_You.mp4 (owner, 2026-12-14)
   socials: undefined,
 };
 
