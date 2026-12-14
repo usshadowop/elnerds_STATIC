@@ -30,6 +30,9 @@ import { sponsorLogos } from "@/lib/sponsorLogos";
 const TEAM_PAGE_URL = "https://www.extra-life.org/team/73600";
 const GILLETTE_URL = "https://www.gillettechildrens.org/";
 
+/** The Placemaker restaurant that donated the food (gigi's). */
+const GIGIS = PLACEMAKER_RESTAURANTS.find((r) => r.name === PLACEMAKER_THANKS.restaurant);
+
 /** Every winning bid on the sheets, paid or not: what the auction raised. */
 const AUCTION_RAISED = AUCTION_WINS.reduce((c, w) => c + Math.round(w.amount * 100), 0) / 100;
 
@@ -136,75 +139,39 @@ export function ThankYouFood() {
         </SectionHead>
 
         <div className="grid gap-6 md:grid-cols-2">
-          {/* Placemaker: one card for the group, its five restaurants inside. */}
-          <article className="rounded-3xl border border-line bg-cream p-7 shadow-[var(--shadow-soft)] sm:p-8 md:col-span-2">
-            <div className="flex items-center gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold text-white">
-                <UtensilsCrossed className="size-5" />
-              </span>
-              <h3 className="font-display text-2xl font-extrabold text-ink">{PLACEMAKER_NAME}</h3>
-            </div>
-            <div className="mt-6 grid gap-8 lg:grid-cols-2">
-              <div className="text-base text-ink-soft">
-                <Provided items={PLACEMAKER_THANKS.provided} what="what Placemaker’s restaurants provided" />
-                {PLACEMAKER_THANKS.extra && (
-                  <p className="mt-5 rounded-2xl border border-gold/30 bg-gold-soft p-4 text-sm text-ink">{PLACEMAKER_THANKS.extra}</p>
+          {/* Placemaker: only gigi's cafe donated food, so the card is gigi's,
+              "by Placemaker Hospitality", with links for both. */}
+          {GIGIS && (
+            <article className="rounded-3xl border border-line bg-cream p-7 shadow-[var(--shadow-soft)] sm:p-8 md:col-span-2">
+              <div className="grid gap-8 lg:grid-cols-2">
+                <div>
+                  <div className="mb-5 flex h-20 items-center">
+                    <img src={GIGIS.logo} alt={GIGIS.name} className="max-h-16 w-auto object-contain" />
+                  </div>
+                  <h3 className="font-display text-2xl font-extrabold text-ink">
+                    <a href={GIGIS.href} target="_blank" rel="noreferrer" className="underline decoration-gold/40 decoration-2 underline-offset-4 hover:text-gold">
+                      {GIGIS.name}
+                    </a>
+                  </h3>
+                  <p className="mt-1 text-xs font-bold uppercase tracking-widest text-ink-soft">by {PLACEMAKER_NAME}</p>
+                  <div className="mt-4 text-base text-ink-soft">
+                    <Provided items={PLACEMAKER_THANKS.provided} what="what gigi’s provided" />
+                    {PLACEMAKER_THANKS.extra && (
+                      <p className="mt-5 rounded-2xl border border-gold/30 bg-gold-soft p-4 text-sm text-ink">{PLACEMAKER_THANKS.extra}</p>
+                    )}
+                  </div>
+                  <Socials links={PLACEMAKER_THANKS.socials} site={GIGIS.href} />
+                  <p className="mt-5 text-xs font-extrabold uppercase tracking-widest text-ink-soft">{PLACEMAKER_NAME}</p>
+                  <Socials links={PLACEMAKER_THANKS.placemakerLinks} />
+                </div>
+                {PLACEMAKER_THANKS.videoId && (
+                  <div className="-mt-6 self-center">
+                    <DriveVideo id={PLACEMAKER_THANKS.videoId} title={`Thank you, ${GIGIS.name}`} />
+                  </div>
                 )}
               </div>
-              {PLACEMAKER_THANKS.videoId && (
-                <div className="-mt-6">
-                  <DriveVideo id={PLACEMAKER_THANKS.videoId} title={`Thank you, ${PLACEMAKER_NAME}`} />
-                </div>
-              )}
-            </div>
-            <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-              {PLACEMAKER_RESTAURANTS.map((r) => (
-                <li key={r.name}>
-                  <a
-                    href={r.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex h-full flex-col items-center gap-3 rounded-2xl border border-line bg-white p-4 text-center transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-soft)]"
-                  >
-                    <span className="grid h-16 w-full place-items-center">
-                      <img src={r.logo} alt="" className="max-h-16 max-w-full object-contain" />
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-sm font-bold text-ink group-hover:text-gold">
-                      {r.name}
-                      <ArrowUpRight className="size-3.5" />
-                    </span>
-                  </a>
-                  {PLACEMAKER_THANKS.socials[r.name]?.length ? (
-                    <div className="mt-2 flex flex-wrap justify-center gap-2">
-                      {PLACEMAKER_THANKS.socials[r.name].map((l) => (
-                        <a
-                          key={l.href}
-                          href={l.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`${r.name} on ${l.label}`}
-                          className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-white px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-ink hover:border-gold hover:text-gold"
-                        >
-                          {l.label}
-                          <ArrowUpRight className="size-3" />
-                        </a>
-                      ))}
-                    </div>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-            {PLACEMAKER_RESTAURANTS.some((r) => !(r.name in PLACEMAKER_THANKS.socials)) && (
-              <div className="mt-4">
-                <ToFill>
-                  socials for{" "}
-                  {PLACEMAKER_RESTAURANTS.filter((r) => !(r.name in PLACEMAKER_THANKS.socials))
-                    .map((r) => r.name)
-                    .join(", ")}
-                </ToFill>
-              </div>
-            )}
-          </article>
+            </article>
+          )}
 
           {FOOD_DONORS.map((d) => (
             <FoodCard
