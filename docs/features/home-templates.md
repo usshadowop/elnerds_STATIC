@@ -1,6 +1,6 @@
 # Homepage templates
 
-- **Status:** Thank You is the active template on its branch (2026-12-14, waiting on the owner's donor details before it merges); Gameday Week Runup was live from 2026-11-14; Standard Display is saved.
+- **Status:** Live. Gameday Week Runup is the live homepage since 2026-11-14. Thank You (2026-12-14) is up for the owner's review at `/templates/thank-you`, to become the homepage once its gaps are filled. Standard Display is saved.
 - **Last reviewed:** 2026-12-14 (Thank You template added)
 - **Covers:** `src/lib/homeTemplates.ts`, `src/pages/Home.tsx`, `src/pages/Templates.tsx`, `src/pages/homeTemplates/*`, `src/components/site/GamedayRunup.tsx`, `src/components/site/ThankYou.tsx`, `src/lib/donors2026.ts`, `src/lib/prizes.ts`
 

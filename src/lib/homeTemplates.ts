@@ -79,7 +79,7 @@ export const HOME_TEMPLATES: HomeTemplate[] = [
 ];
 
 /** The template elnerds.com's homepage shows. */
-export const ACTIVE_HOME_TEMPLATE: HomeTemplateSlug = "thank-you";
+export const ACTIVE_HOME_TEMPLATE: HomeTemplateSlug = "gameday-week-runup";
 
 export function getHomeTemplate(slug: string): HomeTemplate | undefined {
   return HOME_TEMPLATES.find((t) => t.slug === slug);
