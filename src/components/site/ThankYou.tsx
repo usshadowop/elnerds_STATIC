@@ -1,6 +1,6 @@
 // The Thank You homepage's own sections (src/pages/homeTemplates/ThankYou.tsx),
 // for after Game Day 2026: a thank-you hero with the grand total, the food
-// donors (what each brought and where to find them), the venue, the in-kind
+// donors (what each brought, their thank-you video and where to find them), the venue, the in-kind
 // donors, what the silent auction and swap meet raised, and every participant
 // by name.
 //
@@ -107,7 +107,7 @@ export function ThankYouHero() {
 
 // ── Food donors ──────────────────────────────────────────────────────────────
 
-function FoodCard({ logo, logoClass, name, href, provided, children }: { logo: ReactNode; logoClass?: string; name: string; href: string; provided?: string; children?: ReactNode }) {
+function FoodCard({ logo, logoClass, name, href, provided, videoId, children }: { logo: ReactNode; logoClass?: string; name: string; href: string; provided?: string[]; videoId?: string; children?: ReactNode }) {
   return (
     <article className="flex flex-col rounded-3xl border border-line bg-cream p-7 shadow-[var(--shadow-soft)] sm:p-8">
       <div className={`mb-5 flex h-20 items-center ${logoClass ?? ""}`}>{logo}</div>
@@ -116,8 +116,11 @@ function FoodCard({ logo, logoClass, name, href, provided, children }: { logo: R
           {name}
         </a>
       </h3>
-      <div className="mt-3 text-base text-ink-soft">{provided ?? <ToFill>what they provided</ToFill>}</div>
+      <div className="mt-3 text-base text-ink-soft">
+        <Provided items={provided} what="what they provided" />
+      </div>
       {children}
+      {videoId && <DriveVideo id={videoId} title={`Thank you, ${name}`} />}
     </article>
   );
 }
@@ -140,8 +143,18 @@ export function ThankYouFood() {
               </span>
               <h3 className="font-display text-2xl font-extrabold text-ink">{PLACEMAKER_NAME}</h3>
             </div>
-            <div className="mt-3 text-base text-ink-soft">
-              {PLACEMAKER_THANKS.provided ?? <ToFill>what Placemaker&rsquo;s restaurants provided</ToFill>}
+            <div className="mt-6 grid gap-8 lg:grid-cols-2">
+              <div className="text-base text-ink-soft">
+                <Provided items={PLACEMAKER_THANKS.provided} what="what Placemaker’s restaurants provided" />
+                {PLACEMAKER_THANKS.extra && (
+                  <p className="mt-5 rounded-2xl border border-gold/30 bg-gold-soft p-4 text-sm text-ink">{PLACEMAKER_THANKS.extra}</p>
+                )}
+              </div>
+              {PLACEMAKER_THANKS.videoId && (
+                <div className="-mt-6">
+                  <DriveVideo id={PLACEMAKER_THANKS.videoId} title={`Thank you, ${PLACEMAKER_NAME}`} />
+                </div>
+              )}
             </div>
             <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
               {PLACEMAKER_RESTAURANTS.map((r) => (
@@ -172,6 +185,7 @@ export function ThankYouFood() {
               name={d.name}
               href={d.href}
               provided={d.provided}
+              videoId={d.videoId}
               logo={<img src={d.logo} alt={d.name} className={`object-contain ${d.logoClass === "h-7 w-auto" ? "h-12 w-auto" : "size-20 rounded-full"}`} />}
             >
               <p className="mt-1 text-xs font-bold uppercase tracking-widest text-ink-soft">{d.note}</p>
@@ -368,31 +382,38 @@ export function ThankYouGillette() {
   );
 }
 
-// ── Game Day video ───────────────────────────────────────────────────────────
 
-// A video from Saturday night (20261114_233401.mp4) in the captain's Drive
-// folder "Event Photos 2026". Drive's /preview URL is its embeddable player; it
-// plays only while the file is shared "anyone with the link" (it is, 2026-12-14).
-const GAMEDAY_VIDEO_ID = "1m3AHuDZta1WEeiDGv4X2cfP2Jgzk2gU_";
+// ── Thank-you videos ─────────────────────────────────────────────────────────
 
-export function ThankYouVideo() {
+/** A Google Drive video, through Drive's embeddable /preview player. */
+function DriveVideo({ id, title }: { id: string; title: string }) {
   return (
-    <section id="video" className="px-4 pb-20 sm:px-6 sm:pb-24">
-      <div className="mx-auto max-w-4xl">
-        <div className="overflow-hidden rounded-3xl border border-line bg-ink shadow-[var(--shadow-lift)]">
-          <div className="relative aspect-video w-full">
-            <iframe
-              src={`https://drive.google.com/file/d/${GAMEDAY_VIDEO_ID}/preview`}
-              title="Game Day 2026 video"
-              allow="autoplay; fullscreen"
-              allowFullScreen
-              loading="lazy"
-              className="absolute inset-0 size-full border-0"
-            />
-          </div>
-        </div>
-        <p className="mt-3 text-center text-xs font-bold uppercase tracking-widest text-ink-soft">Game Day 2026, Saturday night</p>
+    <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-ink">
+      <div className="relative aspect-video w-full">
+        <iframe
+          src={`https://drive.google.com/file/d/${id}/preview`}
+          title={title}
+          allow="autoplay; fullscreen"
+          allowFullScreen
+          loading="lazy"
+          className="absolute inset-0 size-full border-0"
+        />
       </div>
-    </section>
+    </div>
+  );
+}
+
+function Provided({ items, what }: { items?: string[]; what: string }) {
+  if (!items?.length) return <ToFill>{what}</ToFill>;
+  if (items.length === 1) return <p>{items[0]}</p>;
+  return (
+    <ul className="space-y-1.5">
+      {items.map((i) => (
+        <li key={i} className="flex gap-2">
+          <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" />
+          {i}
+        </li>
+      ))}
+    </ul>
   );
 }

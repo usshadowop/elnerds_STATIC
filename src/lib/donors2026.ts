@@ -5,9 +5,12 @@
 // The sponsor links on /gameday (`SPONSOR_LINKS` in CommandCenter.tsx) repeat
 // the food donors by hand, in the same order; keep them in step.
 //
-// `provided` and `socials` are only shown on the Thank You page. A field left
-// undefined there shows a "to fill in" placeholder, so a gap is visible on the
-// preview rather than silently missing.
+// `provided`, `socials` and `videoId` are only shown on the Thank You page.
+// `provided` or `socials` left undefined there shows a "to fill in"
+// placeholder, so a gap is visible on the preview rather than silently missing.
+// `videoId` is the Google Drive file id of a thank-you video (owner's Drive
+// folder "Event Photos 2026"); it plays only while the file is shared "anyone
+// with the link" (all three were, 2026-12-14).
 
 import { sponsorLogos } from "./sponsorLogos";
 
@@ -27,16 +30,30 @@ export type FoodDonor = {
   href: string;
   logo: string;
   logoClass: string;
-  /** What they brought on Game Day, in a sentence, for the Thank You page. */
-  provided?: string;
+  /** What they brought on Game Day, for the Thank You page: one line, or
+   *  several shown as a list. */
+  provided?: string[];
+  /** A thank-you video on Google Drive (file id). */
+  videoId?: string;
   /** Their socials, for the Thank You page (their site is `href`). */
   socials?: SocialLink[];
 };
 
 /** What Placemaker Hospitality's restaurants (placemakerRestaurants.ts) provided,
  *  as one group: Placemaker asked to be shown as its restaurants. */
-export const PLACEMAKER_THANKS: { provided?: string; socials?: SocialLink[] } = {
-  provided: undefined,
+export const PLACEMAKER_THANKS: { provided?: string[]; extra?: string; videoId?: string; socials?: SocialLink[] } = {
+  // The owner's list, 2026-12-14.
+  provided: [
+    "Two wrap and sandwich platters (vegetarian, vegan, turkey and chicken Caesar)",
+    "A deli legume salad and a simple salad",
+    "Three pies: Apple Streusel, Pumpkin and Key Lime",
+    "Five dozen cookies (regular, gluten-free and vegan)",
+  ],
+  // The owner, 2026-12-14: the desserts got left behind in a mixup, and gigi's
+  // took them to Gillette instead.
+  extra:
+    "Thanks to a mixup on our end, the desserts got left behind. gigi’s cafe was awesome enough to take them over to the hard-working doctors at Gillette Children’s instead, as a sweet thank-you for everything they do.",
+  videoId: "1m3AHuDZta1WEeiDGv4X2cfP2Jgzk2gU_",
   socials: undefined,
 };
 
@@ -49,7 +66,8 @@ export const FOOD_DONORS: FoodDonor[] = [
     href: "https://locations.papajohns.com/united-states/mn/55113/roseville/1133-larpenteur-ave-w",
     logo: sponsorLogos.papaJohns,
     logoClass: "h-7 w-auto",
-    provided: undefined,
+    provided: ["40 pepperoni and cheese pizzas that kept us going all night long."],
+    videoId: "1t6lM0DhJ7SYLWEMXAQTfHKJxmhtQM-U7",
     socials: undefined,
   },
   {
@@ -58,7 +76,8 @@ export const FOOD_DONORS: FoodDonor[] = [
     href: "https://www.facebook.com/profile.php?id=61563508501022",
     logo: sponsorLogos.qsCue,
     logoClass: "size-11 rounded-full",
-    provided: undefined,
+    provided: ["A huge pulled pork shoulder, with sauce and Hawaiian buns."],
+    videoId: "1sJxwBH8u6V2NCuDLcuNXw8-CilsV4CuN",
     socials: [{ label: "Facebook", href: "https://www.facebook.com/profile.php?id=61563508501022" }],
   },
 ];

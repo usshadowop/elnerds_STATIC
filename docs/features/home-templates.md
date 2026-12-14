@@ -51,10 +51,11 @@ next year") instead of being rebuilt from git history.
   to `Schedule.tsx` or `Donors.tsx` shows in both.
 
 - **Thank You** (2026-12-14), for after Game Day: `ThankYouHero` (headline and
-  the Gameday totals module as "Raised for Gillette Children's"), a Drive video
-  from Saturday night (`ThankYouVideo`, the file's `/preview` iframe; it plays
-  only while the file is shared "anyone with the link"), food donors (Placemaker
-  as one card with its five restaurants, then Papa Johns and Q's Cue), the venue
+  the Gameday totals module as "Raised for Gillette Children's"), food donors
+  (Placemaker as one card with its five restaurants, what they brought, the
+  gigi's dessert note and its video, then Papa Johns and Q's Cue, each with
+  theirs). Videos are Drive `/preview` iframes (`DriveVideo`), so each file
+  must stay shared "anyone with the link". Then the venue
   and in-kind donors with a generic blurb for auction and swap-meet items, the
   auction and swap meet raised (auction = every winning bid in
   `silentAuction.ts`, paid or not; swap meet = `SWAP_MEET_RAISED`), participant
