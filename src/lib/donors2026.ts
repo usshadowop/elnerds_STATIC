@@ -81,9 +81,8 @@ export const FOOD_DONORS: FoodDonor[] = [
     logo: sponsorLogos.papaJohns,
     logoClass: "h-7 w-auto",
     provided: ["40 pepperoni and cheese pizzas that kept us going all night long."],
-    // Papa_Johns_Thank_You_Trim, a Google Vids file; Drive's /preview player
-    // plays it like an mp4 (owner, 2026-12-14).
-    videoId: "1y5m1MOEcEEAIfH4cdC2Zlw7xeiq5u5dCCM5BI8ZHZcE",
+    // Papa_Johns_Thank_You_Trim, the trimmed mp4 (owner, 2026-12-14).
+    videoId: "1fedmU61J2-qQgnTpw6JPKrq4TTmeonGu",
     // None: the store has no socials of its own (owner, 2026-12-14).
     socials: [],
   },
